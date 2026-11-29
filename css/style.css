@@ -893,7 +893,7 @@ body[data-page="lavender"] .page-hero__media { background: #2a2620 url("../asset
   transition: height .6s var(--ease), width .6s var(--ease), opacity .5s var(--ease) .1s;
 }
 .site-header.scrolled .brand-logo { height: 0; width: 0; opacity: 0; }
-.site-header.scrolled .brand-wordmark { height: 28px; width: calc(28px * 6.154); opacity: 1; }
+.site-header.scrolled .brand-wordmark { height: 28px; width: calc(28px * 5.215); opacity: 1; }
 
 
 .footer-logo { display: inline-flex; flex-direction: column; align-items: center; }
@@ -985,7 +985,7 @@ body[data-page="lavender"] .page-hero__media { background: #2a2620 url("../asset
   .site-header.scrolled .brand-logo { height: 0; width: 0; opacity: 0; }
   .site-header.scrolled .brand { gap: .5rem; }
   .site-header.scrolled .brand-mark { height: 30px; width: calc(30px * 1.083); }
-  .site-header.scrolled .brand-wordmark { height: 17px; width: calc(17px * 6.154); opacity: 1; }
+  .site-header.scrolled .brand-wordmark { height: 17px; width: calc(17px * 5.215); opacity: 1; }
 }
 
 /* ---- Equestrian: association line + SLO-CDS chapter calendar ---- */
@@ -1027,7 +1027,7 @@ body[data-page="lavender"] .page-hero__media { background: #2a2620 url("../asset
 .site-header__inner { padding-block: clamp(1.4rem, 0.8rem + 1.2vw, 2.1rem); }
 .site-header .brand-logo { --h: clamp(94px, 3rem + 5.3vw, 158px); }
 .site-header.scrolled .brand-mark { height: 46px; width: calc(46px * 1.083); }
-.site-header.scrolled .brand-wordmark { height: 34px; width: calc(34px * 6.154); }
+.site-header.scrolled .brand-wordmark { height: 34px; width: calc(34px * 5.215); }
 @media (min-width: 1600px) {
   .navlink { font-size: 0.96rem; }
   .btn-reserve { font-size: 0.88rem; }
@@ -1060,12 +1060,12 @@ body.menu-open .site-header::before { opacity: 0; }
 @media (max-width: 700px) {
   .site-header .brand-logo { --h: 89px; }
   .site-header.scrolled .brand-mark { height: 36px; width: calc(36px * 1.083); }
-  .site-header.scrolled .brand-wordmark { height: 20px; width: calc(20px * 6.154); }
+  .site-header.scrolled .brand-wordmark { height: 20px; width: calc(20px * 5.215); }
   .site-header__inner { padding-block: 1rem; }
   body.menu-open .site-header .brand-logo { height: 0; width: 0; opacity: 0; }
   body.menu-open .site-header .brand { flex-direction: row; gap: .5rem; }
   body.menu-open .site-header .brand-mark { height: 36px; width: calc(36px * 1.083); opacity: 1; }
-  body.menu-open .site-header .brand-wordmark { height: 20px; width: calc(20px * 6.154); opacity: 1; }
+  body.menu-open .site-header .brand-wordmark { height: 20px; width: calc(20px * 5.215); opacity: 1; }
   .nav-mobile { padding-top: 7rem; }
 }
 @media (min-width: 641px) {
