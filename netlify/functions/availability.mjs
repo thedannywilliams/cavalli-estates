@@ -10,10 +10,11 @@
    In Airbnb → Calendar → pick the listing → Availability →
      "Connect to another website" → Export calendar → copy the .ics URL.
    Then in Netlify → Site settings → Environment variables, add:
-     CAVALLI_ICAL_RANCHHOUSE = https://www.airbnb.com/calendar/ical/....ics
-     CAVALLI_ICAL_VILLA      = https://www.airbnb.com/calendar/ical/....ics
-     CAVALLI_ICAL_VINEYARD   = https://www.airbnb.com/calendar/ical/....ics
-   No redeploy needed for the data; the function reads them live.
+     AIRBNB_RANCHHOUSE_ICAL_URL = https://www.airbnb.com/calendar/ical/....ics
+     AIRBNB_VILLA_ICAL_URL      = https://www.airbnb.com/calendar/ical/....ics
+     AIRBNB_VINEYARD_ICAL_URL   = https://www.airbnb.com/calendar/ical/....ics
+   (The older CAVALLI_ICAL_RANCHHOUSE / _VILLA / _VINEYARD names still work.)
+   After saving them, publish the site once more so the function picks them up.
    Until they're set, this returns empty availability (no restrictions).
    ============================================================ */
 
@@ -38,10 +39,15 @@ export default async (req) => {
     });
   }
 
+  // Either naming style works, so a link saved under any of these names is picked up.
+  const pick = (...names) => {
+    for (const n of names) { const v = (process.env[n] || "").trim(); if (v) return v; }
+    return undefined;
+  };
   const feeds = {
-    ranchhouse: process.env.CAVALLI_ICAL_RANCHHOUSE,
-    villa: process.env.CAVALLI_ICAL_VILLA,
-    vineyard: process.env.CAVALLI_ICAL_VINEYARD,
+    ranchhouse: pick("AIRBNB_RANCHHOUSE_ICAL_URL", "CAVALLI_ICAL_RANCHHOUSE"),
+    villa: pick("AIRBNB_VILLA_ICAL_URL", "CAVALLI_ICAL_VILLA"),
+    vineyard: pick("AIRBNB_VINEYARD_ICAL_URL", "AIRBNB_VINEYARD_HOUSE_ICAL_URL", "AIRBNB_VINEYARDHOUSE_ICAL_URL", "CAVALLI_ICAL_VINEYARD"),
   };
 
   const listings = {};

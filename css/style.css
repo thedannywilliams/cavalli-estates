@@ -412,7 +412,7 @@ body.menu-open .nav-mobile { opacity: 1; visibility: visible; transform: scale(1
 .exp-cell { background: var(--char); padding: clamp(1.8rem, 3vw, 2.6rem); min-height: 15rem; display: flex; flex-direction: column; justify-content: flex-end; transition: background .5s var(--ease); }
 .exp-cell:hover { background: var(--char-2); }
 .exp-cell__num { font-family: var(--serif); font-style: italic; font-size: var(--step-2); color: var(--gold-soft); margin-bottom: auto; }
-.exp-cell h3 { font-size: var(--step-1); font-family: var(--serif); }
+.exp-cell h3 { font-size: var(--step-1); font-family: var(--serif); color: var(--ivory); }
 .exp-cell p { font-size: var(--step--1); color: color-mix(in srgb,var(--ivory) 70%, transparent); margin-top: .6rem; }
 
 /* ---- Gallery mosaic --------------------------------------- */
@@ -893,7 +893,7 @@ body[data-page="lavender"] .page-hero__media { background: #2a2620 url("../asset
   transition: height .6s var(--ease), width .6s var(--ease), opacity .5s var(--ease) .1s;
 }
 .site-header.scrolled .brand-logo { height: 0; width: 0; opacity: 0; }
-.site-header.scrolled .brand-wordmark { height: 28px; width: calc(28px * 6.154); opacity: 1; }
+.site-header.scrolled .brand-wordmark { height: 28px; width: calc(28px * 5.215); opacity: 1; }
 
 
 .footer-logo { display: inline-flex; flex-direction: column; align-items: center; }
@@ -985,7 +985,7 @@ body[data-page="lavender"] .page-hero__media { background: #2a2620 url("../asset
   .site-header.scrolled .brand-logo { height: 0; width: 0; opacity: 0; }
   .site-header.scrolled .brand { gap: .5rem; }
   .site-header.scrolled .brand-mark { height: 30px; width: calc(30px * 1.083); }
-  .site-header.scrolled .brand-wordmark { height: 17px; width: calc(17px * 6.154); opacity: 1; }
+  .site-header.scrolled .brand-wordmark { height: 17px; width: calc(17px * 5.215); opacity: 1; }
 }
 
 /* ---- Equestrian: association line + SLO-CDS chapter calendar ---- */
@@ -1027,7 +1027,7 @@ body[data-page="lavender"] .page-hero__media { background: #2a2620 url("../asset
 .site-header__inner { padding-block: clamp(1.4rem, 0.8rem + 1.2vw, 2.1rem); }
 .site-header .brand-logo { --h: clamp(94px, 3rem + 5.3vw, 158px); }
 .site-header.scrolled .brand-mark { height: 46px; width: calc(46px * 1.083); }
-.site-header.scrolled .brand-wordmark { height: 34px; width: calc(34px * 6.154); }
+.site-header.scrolled .brand-wordmark { height: 34px; width: calc(34px * 5.215); }
 @media (min-width: 1600px) {
   .navlink { font-size: 0.96rem; }
   .btn-reserve { font-size: 0.88rem; }
@@ -1060,12 +1060,12 @@ body.menu-open .site-header::before { opacity: 0; }
 @media (max-width: 700px) {
   .site-header .brand-logo { --h: 89px; }
   .site-header.scrolled .brand-mark { height: 36px; width: calc(36px * 1.083); }
-  .site-header.scrolled .brand-wordmark { height: 20px; width: calc(20px * 6.154); }
+  .site-header.scrolled .brand-wordmark { height: 20px; width: calc(20px * 5.215); }
   .site-header__inner { padding-block: 1rem; }
   body.menu-open .site-header .brand-logo { height: 0; width: 0; opacity: 0; }
   body.menu-open .site-header .brand { flex-direction: row; gap: .5rem; }
   body.menu-open .site-header .brand-mark { height: 36px; width: calc(36px * 1.083); opacity: 1; }
-  body.menu-open .site-header .brand-wordmark { height: 20px; width: calc(20px * 6.154); opacity: 1; }
+  body.menu-open .site-header .brand-wordmark { height: 20px; width: calc(20px * 5.215); opacity: 1; }
   .nav-mobile { padding-top: 7rem; }
 }
 @media (min-width: 641px) {
@@ -1212,4 +1212,21 @@ body.menu-open .site-header::before { opacity: 0; }
 @media (min-width: 760px) {
   .mosaic--p4 .big { grid-row: span 2; aspect-ratio: auto; }
   .mosaic--p4 .wide { aspect-ratio: auto; }
+}
+
+/* Equestrian: Meet the Trainers. One .trainer block per person; name and facts beside the bio on desktop. */
+.trainer { display: grid; gap: var(--space-m); padding-top: var(--space-l); border-top: 1px solid var(--hair); }
+.trainer + .trainer { margin-top: var(--space-l); }
+.trainer__head { text-align: center; }
+.trainer__name { font-size: var(--step-3); margin-top: var(--space-xs); }
+.trainer__facts { list-style: none; padding: 0; margin: var(--space-m) 0 0; display: grid; gap: .7rem; font-family: var(--sans); font-size: var(--step--1); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); line-height: 1.5; }
+.trainer__head .cta-row { margin-top: var(--space-m); justify-content: center; }
+.trainer__bio { max-width: 44rem; margin-inline: auto; color: var(--ink-soft); }
+.trainer__bio p + p { margin-top: var(--space-s); }
+.trainer__bio .body-lead { color: var(--char); }
+@media (min-width: 900px) {
+  .trainer { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  .trainer__head { text-align: left; position: sticky; top: 7rem; }
+  .trainer__head .cta-row { justify-content: flex-start; }
+  .trainer__bio { margin-inline: 0; }
 }
